@@ -3,9 +3,9 @@
 A clean, lightweight cloud management application built for **UCS531 (Cloud Computing)** that monitors AWS EC2 CPU utilization through **AWS CloudWatch** and automatically shuts down idle virtual machines to prevent unnecessary cloud charges.
 
 ## Team Members
-* **Member 1 Name** — Roll No. XXXXXXXXX
-* **Member 2 Name** — Roll No. XXXXXXXXX
-* **Member 3 Name** — Roll No. XXXXXXXXX
+* **Member 1 Name** — Roll No. 1024030488
+* **Member 2 Name** — Roll No. 1024030495
+* **Member 3 Name** — Roll No. 1024030480
 
 ---
 
