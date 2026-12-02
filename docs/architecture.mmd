@@ -1,0 +1,9 @@
+flowchart LR
+    UI["Web Dashboard<br/>(HTML, CSS, JS)"] <-->|HTTP / JSON| API["Flask Backend<br/>(Python + Boto3 + Scheduler)"]
+    API --> LOG[("Activity Log<br/>(activity_log.json)")]
+
+    subgraph AWS ["AWS Cloud Platform (Free Tier)"]
+        IAM["AWS IAM<br/>(Least-Privilege Policy)"] -.-> API
+        CW["AWS CloudWatch<br/>(CPUUtilization Metrics)"] -->|Fetch CPU Metrics| API
+        API -->|Describe / Start / Stop| EC2["AWS EC2 Instances<br/>(t2.micro / t3.micro)"]
+    end

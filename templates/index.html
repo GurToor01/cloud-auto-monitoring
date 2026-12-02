@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudWatch Guard — EC2 Monitor &amp; Auto-Shutdown</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-content">
+            <div>
+                <h1>CloudWatch Guard</h1>
+                <p class="subtitle">UCS531 Cloud Computing Project — EC2 Resource Monitor &amp; Auto-Shutdown Tool</p>
+            </div>
+            <div>
+                <span class="badge {{ 'badge-live' if use_aws else 'badge-demo' }}">
+                    {{ 'AWS Live (' + region + ')' if use_aws else 'Local Demo Mode' }}
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Overview Summary Cards -->
+        <section class="summary-grid">
+            <div class="card">
+                <span class="card-label">Total Instances</span>
+                <h2 id="total-count">0</h2>
+            </div>
+            <div class="card">
+                <span class="card-label">Running</span>
+                <h2 id="running-count" class="text-green">0</h2>
+            </div>
+            <div class="card">
+                <span class="card-label">Stopped</span>
+                <h2 id="stopped-count" class="text-red">0</h2>
+            </div>
+            <div class="card">
+                <span class="card-label">Idle &amp; Eligible</span>
+                <h2 id="idle-count" class="text-amber">0</h2>
+            </div>
+        </section>
+
+        <!-- Auto-Shutdown Policy Configuration -->
+        <section class="panel">
+            <h3>Auto-Shutdown Policy</h3>
+            <form id="settings-form" class="settings-row">
+                <div class="input-group">
+                    <label for="cpu-threshold">CPU Threshold (%)</label>
+                    <input type="number" id="cpu-threshold" step="0.5" min="1" max="95" value="5" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="idle-minutes">Idle Window (Minutes)</label>
+                    <input type="number" id="idle-minutes" min="5" max="180" value="15" required>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="auto-enabled">
+                    <label for="auto-enabled">Enable Background Auto-Shutdown</label>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Save Policy</button>
+                    <button type="button" id="check-now-btn" class="btn btn-warning">Run Idle Check Now</button>
+                </div>
+            </form>
+            <p id="status-msg" class="status-msg"></p>
+        </section>
+
+        <!-- Monitored Instances Table -->
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Monitored EC2 Instances</h3>
+                    <span id="last-updated" class="small-note">Waiting for data...</span>
+                </div>
+                <button id="refresh-btn" class="btn btn-secondary">Refresh Data</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Instance Name</th>
+                            <th>Instance ID</th>
+                            <th>Type</th>
+                            <th>State</th>
+                            <th>Avg CPU (%)</th>
+                            <th>Protection</th>
+                            <th>Manual Control</th>
+                        </tr>
+                    </thead>
+                    <tbody id="instance-table-body">
+                        <tr>
+                            <td colspan="7" class="empty-row">Loading instances...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="helper-tip">
+                Tip: Add the AWS tag <code>AutoShutdown = false</code> to any EC2 instance (such as this dashboard host) to prevent automatic shutdown.
+            </p>
+        </section>
+
+        <!-- Activity & Shutdown Log -->
+        <section class="panel">
+            <h3>Activity &amp; Auto-Shutdown Log</h3>
+            <ul id="log-list" class="log-list">
+                <li>Loading logs...</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built with Python (Flask), AWS Boto3, EC2 &amp; CloudWatch | UCS531 Cloud Computing</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
